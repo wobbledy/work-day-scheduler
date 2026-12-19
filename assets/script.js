@@ -228,7 +228,7 @@ $(function () {
     $('#hour-5').removeClass('future');
     $('#hour-5').addClass('present');
   }
-  if (currentHour > 18 && currentHour <= 24) {
+  if (currentHour >= 18) {
     $('#hour-5').removeClass('present');
     $('#hour-5').addClass('past');
     $('#hour-9').addClass('past');
