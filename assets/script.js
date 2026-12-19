@@ -242,9 +242,36 @@ $(function () {
   }
 
 
-  //Adds the current date to the header
-  var currentDate = dayjs().format('dddd, MM-DD-YYYY HH:mm:ss A');
-  $('#currentDay').text(currentDate);
+  //Adds the current date to the header and keeps the clock ticking
+  function showCurrentDate() {
+    var currentDate = dayjs().format('dddd, MM-DD-YYYY hh:mm:ss A');
+    $('#currentDay').text(currentDate);
+  }
+  showCurrentDate();
+  setInterval(showCurrentDate, 1000);
+
+  //Fills the progress bar based on how much of the 9 to 5 day is over
+  function showDayProgress() {
+    var minutesIntoDay = dayjs().diff(dayjs().hour(9).minute(0).second(0), 'minute');
+    var percentDone = Math.round(minutesIntoDay / 480 * 100);
+
+    if (percentDone < 0) {
+      percentDone = 0;
+    }
+    if (percentDone > 100) {
+      percentDone = 100;
+    }
+
+    $('#dayProgressBar').css('width', percentDone + '%');
+    $('#dayProgressText').text(percentDone + '% of the work day is done');
+  }
+  showDayProgress();
+  setInterval(showDayProgress, 60000);
+
+  //Shows the saved message for a moment after any save button is clicked
+  $('.saveBtn').click(function () {
+    $('#saveMessage').stop(true, true).fadeIn(200).delay(1500).fadeOut(400);
+  });
 
 });
 
