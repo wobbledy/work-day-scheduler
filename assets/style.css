@@ -37,7 +37,62 @@ textarea {
 }
 
 header {
-  border-bottom: 2px solid #06aed5;
+  background-image: linear-gradient(135deg, #06aed5, #0b7fab);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Bar in the header that fills up as the day goes on */
+.day-progress {
+  max-width: 400px;
+  height: 8px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+
+.day-progress-bar {
+  width: 0;
+  height: 100%;
+  background-color: white;
+  transition: width 0.5s ease;
+}
+
+.save-message {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  margin: 0;
+  padding: 10px 20px;
+  border-radius: 20px;
+  background-color: #222;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+textarea:focus {
+  outline: 2px solid #06aed5;
+  outline-offset: -2px;
+}
+
+textarea::placeholder {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+/* Makes the current hour stand out */
+.present {
+  box-shadow: 0 4px 14px rgba(255, 105, 97, 0.5);
+}
+
+.time-block {
+  transition: transform 0.2s ease;
+}
+
+.time-block:hover {
+  transform: translateX(4px);
 }
 
 .past {
@@ -48,6 +103,10 @@ header {
 .present {
   background-color: #ff6961;
   color: white;
+}
+
+.past textarea {
+  color: #555;
 }
 
 .future {
